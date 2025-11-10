@@ -1,0 +1,44 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Producto {
+  id: ID!
+  nombre: String!
+  descripcion: String!
+  precio: Float!
+  stock: Int!
+}
+
+type Query {
+  """Obtiene la lista de productos"""
+  productos: [Producto!]!
+
+  """Obtiene un producto por su ID"""
+  producto(id: ID!): Producto!
+}
+
+type Mutation {
+  """Crea un nuevo producto"""
+  crearProducto(createProductoInput: CreateProductoInput!): Producto!
+
+  """Actualiza un producto existente"""
+  actualizarProducto(id: ID!, updateProductoInput: UpdateProductoInput!): Producto!
+
+  """Elimina un producto"""
+  eliminarProducto(id: ID!): Boolean!
+}
+
+input CreateProductoInput {
+  nombre: String!
+  descripcion: String!
+  precio: Float!
+  stock: Int!
+}
+
+input UpdateProductoInput {
+  nombre: String!
+  descripcion: String!
+  precio: Float!
+  stock: Int!
+}
